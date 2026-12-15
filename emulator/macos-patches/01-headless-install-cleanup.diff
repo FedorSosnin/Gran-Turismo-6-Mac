@@ -1,0 +1,12 @@
+--- a/rpcs3/rpcs3.cpp
++++ b/rpcs3/rpcs3.cpp
+@@ -1184,6 +1184,9 @@
+ 				main_window::InstallPackages(nullptr, {parser.value(installpkg_option)});
+ 			}
+ 
++			// Same clean-up as a normal quit. Without it the object manager is still initialised when
++			// the process exits, and its destructor's check aborts (SIGABRT after every install).
++			Emu.CleanUp();
+ 			return 0;
+ 		}
+ 	}

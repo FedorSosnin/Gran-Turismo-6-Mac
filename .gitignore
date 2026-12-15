@@ -9,3 +9,9 @@ build-win/
 *.pkg
 *.PUP
 notes.md
+
+# macOS emulator build (emulator/scripts/build_rpcs3_macos.sh)
+emulator/rpcs3-src/
+emulator/rpcs3-obj-macos/
+emulator/tools-macos/
+emulator/out/

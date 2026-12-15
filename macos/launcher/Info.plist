@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>GT6 for Mac</string>
+	<key>CFBundleDisplayName</key>
+	<string>GT6 for Mac</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.gt6formac.launcher</string>
+	<key>CFBundleExecutable</key>
+	<string>GT6forMac</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.racing-games</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>GPL-3.0. Unofficial fan project, not affiliated with Sony Interactive Entertainment or Polyphony Digital.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- Sony serves PS3 system software and game updates over plain HTTP only. Each file is
+		     checked before use: updates by their built-in SHA-1, the system software by RPCS3. -->
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>playstation.net</key>
+			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+</dict>
+</plist>

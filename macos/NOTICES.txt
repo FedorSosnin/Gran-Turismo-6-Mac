@@ -1,0 +1,28 @@
+GT6 for Mac: licences and sources
+=================================
+
+GT6 for Mac is an unofficial fan project, built from
+https://github.com/FedorSosnin/Gran-Turismo-6-Mac, a fork of Gran Turismo 6 PC by Mabec-games
+(https://github.com/Mabec-games/Gran-Turismo-6-PC). The launcher and build scripts are GPL-3.0.
+
+It contains no game data, PS3 system software or keys. It downloads the PS3 system software and
+game updates from Sony's servers, and game patches from rpcs3.net and AlexHaust's GitHub.
+
+Bundled software
+----------------
+RPCS3 (PS3 emulator) ........ GPL-2.0      https://github.com/RPCS3/rpcs3
+  Built from commit 0ca5eb0ef with the patches in emulator/gt6-patches of the repository above,
+  plus upstream commits 26c0f450b, a997a0fc3, 67d376314 and 3707d20f2.
+  The exact source and build script: emulator/scripts/build_rpcs3_macos.sh in the repository.
+Qt 6.12.1 .................... LGPL-3.0     https://www.qt.io/download-open-source
+  Linked dynamically (Contents/Resources/RPCS3-GT6.app/Contents/Frameworks).
+FFmpeg (RPCS3 build) ......... LGPL-2.1+    https://github.com/RPCS3/ffmpeg-core
+SDL 3 ........................ zlib         https://github.com/libsdl-org/SDL
+MoltenVK 1.4.2 ............... Apache-2.0   https://github.com/KhronosGroup/MoltenVK
+Vulkan loader ................ Apache-2.0   https://github.com/KhronosGroup/Vulkan-Loader
+LLVM 22 (linked into RPCS3) .. Apache-2.0 with LLVM exception   https://llvm.org
+zstd ......................... BSD          https://github.com/facebook/zstd
+RPCS3's other bundled libraries are listed with their licences in RPCS3's 3rdparty folder.
+
+Gran Turismo is a trademark of Sony Interactive Entertainment. This project is not affiliated
+with or endorsed by Sony Interactive Entertainment or Polyphony Digital.

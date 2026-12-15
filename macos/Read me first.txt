@@ -1,0 +1,42 @@
+GT6 for Mac
+===========
+
+Play Gran Turismo 6 on an Apple Silicon Mac (M1 or newer, macOS 15 or later), with your own copy
+of the game. This is an unofficial fan project and an early WORK IN PROGRESS: the game runs and
+races, but it still crashes now and then (mostly on loading screens) and has colour glitches.
+If it crashes, press Play again: your last save is kept.
+
+What you need
+-------------
+- A disc image (.iso) made from your own Gran Turismo 6 disc. It has to be decrypted.
+- About 30 GB of free space, and an internet connection for the first setup.
+- A game controller (a PlayStation or Xbox controller works), or the keyboard.
+
+How to start
+------------
+1. Move "GT6 for Mac" to your Applications folder.
+2. Open it. The first time, macOS says it can't check the app for malicious software, because
+   it isn't from the App Store or a registered Apple developer:
+     - Click Done.
+     - Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to
+       GT6 for Mac. Confirm with your password or Touch ID.
+   You only do this once.
+3. Click "Choose Disc Image..." and pick your Gran Turismo 6 .iso.
+4. Click "Set Up". The app downloads the PS3 system software and the game updates (about 12 GB)
+   straight from Sony, installs them, and sets everything up. This takes a while.
+5. Click "Play". The very first start prepares the game's code, which takes about 20 minutes.
+   After that, the game starts in seconds.
+
+To get back to the app, quit the game (Command-Q).
+
+Updates
+-------
+When a new version is out, the app shows "Update to ..." at the bottom. Click it and the app
+updates itself and reopens.
+
+Help and source code
+--------------------
+https://github.com/FedorSosnin/Gran-Turismo-6-Mac/blob/HEAD/docs/macOS.md
+
+Please don't report Mac problems to the Gran Turismo 6 PC project: it doesn't support Macs.
+Licences are in NOTICES.txt, inside the app (Contents/Resources).
