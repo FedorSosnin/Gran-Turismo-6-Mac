@@ -1,9 +1,9 @@
 # GT6 for Mac (work in progress)
 
 > [!WARNING]
-> **This is an early, unfinished version.** Gran Turismo 6 starts and races on an Apple Silicon Mac,
-> but it still **crashes now and then, mostly on loading screens**, and there are colour glitches.
-> Expect to restart it. Testing and fixes are very welcome.
+> **This is an early, unfinished version.** Gran Turismo 6 starts and races on an Apple Silicon Mac.
+> Version 0.1.1 fixes the frequent **crashes on loading screens**, but there are still **stutters**
+> and **colour glitches**. Testing and fixes are very welcome.
 >
 > This is an unofficial fork of [Gran Turismo 6 PC](https://github.com/Mabec-games/Gran-Turismo-6-PC).
 > **Please don't report Mac problems to the Gran Turismo 6 PC project**: it doesn't support Macs.
@@ -28,10 +28,10 @@ Tested on an M1 Max with macOS 26 and a DualShock 4, with the US disc (BCUS98296
 
 | Works | Not yet |
 |---|---|
-| One-click setup: system software and updates 1.01–1.22 from Sony | The game **crashes on some loading screens** (dealer, garage, starting grid). Press Play again |
+| One-click setup: system software and updates 1.01–1.22 from Sony | Short **stutters** and some lag, and the picture can **shift by a pixel or two** |
 | About 60 FPS in races at 720p | **Pink lines** on edges and chrome, a **purple flicker** on the bonnet, **green patches** in the sky |
-| PlayStation and other controllers, picked automatically | Menus can be **laggy** until each screen has been seen once |
-| Your saves, the career, races | Only the US disc has been played on a Mac. Other regions should work but are untested |
+| PlayStation and other controllers, picked automatically | The first time a car or track appears, parts of it can show up **a moment late** (or black) |
+| Your saves, the career, the dealer, the garage, races | Only the US disc has been played on a Mac. Other regions should work but are untested |
 | Updates itself when a new version is out | The app is not signed by Apple, so macOS asks once before opening it |
 
 ## What you need
@@ -68,16 +68,12 @@ itself and reopens.
 
 ## Known problems
 
-- **Crashes on loading screens.** The game sometimes stops as a new screen loads (car dealer, garage,
-  starting grid, the name screen on a new save). RPCS3's log shows an access violation in the game's
-  graphics interrupt thread (`_gcm_intr_thread`). We haven't found the cause yet. See
-  [Help us fix it](#help-us-fix-it).
-- **The picture sometimes freezes** for a moment. RPCS3's log shows the Mac's graphics driver stopped
-  responding (`VK_ERROR_DEVICE_LOST`).
+- **Stutters and lag.** Nothing is perfectly smooth yet: expect a short stutter now and then.
+- **Late graphics the first time.** The first time a car or track appears, parts of it can show up a
+  moment late, or black, while their graphics are prepared. After that they're ready straight away.
+- **The picture can shift by a pixel or two** while you drive.
 - **Colour glitches:** thin pink lines on edges and chrome, a purple flicker along the bonnet in the
   bumper view, and green patches along the top of the sky on some tracks.
-- **Laggy menus and short pauses** the first time each screen, track or car appears, while its
-  graphics are prepared. They go away as you play.
 - **Your controller may fall asleep** in long menus and not always reconnect. Press any button now
   and then to keep it awake.
 
@@ -93,9 +89,16 @@ If you can test, the most useful thing is a crash report:
 
 Each line is what we saw on one Mac, not a proven cause.
 
-- **The loading-screen crash** happened with the race-freeze fix (GT6 patch 06) on and off, with the
-  DualShock 4 and SDL controller handlers, with the disc image read directly and mounted, and on two
-  different builds of the same RPCS3 version.
+- **Fixed in 0.1.1: the loading-screen crash.** 0.1.0 used RPCS3's *shader interpreter*, which draws
+  things with a stand-in graphics program while the real one is prepared. On a Mac that stand-in made
+  the GPU hang (macOS reports a "GPU Hang Error") within a few minutes, which ended in either
+  `VK_ERROR_DEVICE_LOST` or the `_gcm_intr_thread` crash as a new screen loaded. With the interpreter
+  off (Shader Mode *Async Recompiler*), the game ran through the dealer, garage and race starts without
+  a crash, and through repeated scene loads in 15-minute unattended tests. RPCS3's older single-threaded
+  shader compiler still crashed, and turning off Metal's fast math on its own froze the game.
+- **Before we found the cause, the loading-screen crash** happened with the race-freeze fix (GT6 patch
+  06) on and off, with the DualShock 4 and SDL controller handlers, with the disc image read directly
+  and mounted, and on two different builds of the same RPCS3 version.
 - **Strict Rendering Mode** removed the pink lines and the bonnet flicker, but the graphics driver kept
   stopping within minutes.
 - **Half-precision graphics off** removed the bonnet flicker, but the graphics driver stopped more often.

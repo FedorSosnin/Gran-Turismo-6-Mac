@@ -3,8 +3,8 @@ GT6 for Mac
 
 Play Gran Turismo 6 on an Apple Silicon Mac (M1 or newer, macOS 15 or later), with your own copy
 of the game. This is an unofficial fan project and an early WORK IN PROGRESS: the game runs and
-races, but it still crashes now and then (mostly on loading screens) and has colour glitches.
-If it crashes, press Play again: your last save is kept.
+races, but it still stutters now and then and has colour glitches. Version 0.1.1 fixes the
+frequent crashes on loading screens. If it does crash, press Play again: your last save is kept.
 
 What you need
 -------------

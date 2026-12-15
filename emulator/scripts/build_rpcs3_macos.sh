@@ -29,7 +29,7 @@ CMAKE_VER=4.5.1
 NINJA_VER=1.13.2
 MVK_VER=1.4.2              # RPCS3's .ci/deploy-mac.sh
 VK_TAG=vulkan-sdk-1.4.357.0
-MAC_VERSION="${MAC_VERSION:-0.1.0}"    # GT6 for Mac version; releases are tagged mac-v<this>
+MAC_VERSION="${MAC_VERSION:-0.1.1}"    # GT6 for Mac version; releases are tagged mac-v<this>
 
 # Upstream fixes after RPCS3_COMMIT that matter for GT6 on macOS (they are in the
 # official 0.0.44-20684 Mac build): z16 depth format check (shadows), fragment

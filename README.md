@@ -1,7 +1,7 @@
 > [!WARNING]
 > **This fork adds GT6 for Mac, an early work-in-progress version for Apple Silicon Macs.** It runs and
-> races, but it still crashes now and then and has colour glitches. See **[GT6 for Mac](docs/macOS.md)**
-> to try it or help fix it.
+> races, and version 0.1.1 fixes the frequent crashes on loading screens, but it still stutters now and
+> then and has colour glitches. See **[GT6 for Mac](docs/macOS.md)** to try it or help fix it.
 >
 > Everything below is the original [Gran Turismo 6 PC](https://github.com/Mabec-games/Gran-Turismo-6-PC)
 > by Mabec-games, unchanged. The launcher shown below is for Windows and Linux only: the Mac version has
