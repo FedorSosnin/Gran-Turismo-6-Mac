@@ -2,8 +2,8 @@
 
 > [!WARNING]
 > **This is an early, unfinished version.** Gran Turismo 6 starts and races on an Apple Silicon Mac.
-> Version 0.1.1 fixes the frequent **crashes on loading screens**, but there are still **stutters**
-> and **colour glitches**. Testing and fixes are very welcome.
+> Version 0.1.1 fixed the frequent **crashes on loading screens**, and 0.1.2 the **pink edges** and the
+> **glare on the bonnet**. There are still **stutters**. Testing and fixes are very welcome.
 >
 > This is an unofficial fork of [Gran Turismo 6 PC](https://github.com/Mabec-games/Gran-Turismo-6-PC).
 > **Please don't report Mac problems to the Gran Turismo 6 PC project**: it doesn't support Macs.
@@ -29,8 +29,8 @@ Tested on an M1 Max with macOS 26 and a DualShock 4, with the US disc (BCUS98296
 | Works | Not yet |
 |---|---|
 | One-click setup: system software and updates 1.01–1.22 from Sony | Short **stutters** and some lag, and the picture can **shift by a pixel or two** |
-| About 60 FPS in races at 720p | **Pink lines** on edges and chrome, a **purple flicker** on the bonnet, **green patches** in the sky |
-| PlayStation and other controllers, picked automatically | The first time a car or track appears, parts of it can show up **a moment late** (or black) |
+| About 60 FPS in races at 720p | The first time you visit a track, parts of it can be **missing for a few minutes** |
+| PlayStation and other controllers, picked automatically | Some tracks may still show **green patches** along the top of the sky |
 | Your saves, the career, the dealer, the garage, races | Only the US disc has been played on a Mac. Other regions should work but are untested |
 | Updates itself when a new version is out | The app is not signed by Apple, so macOS asks once before opening it |
 
@@ -69,11 +69,18 @@ itself and reopens.
 ## Known problems
 
 - **Stutters and lag.** Nothing is perfectly smooth yet: expect a short stutter now and then.
-- **Late graphics the first time.** The first time a car or track appears, parts of it can show up a
-  moment late, or black, while their graphics are prepared. After that they're ready straight away.
+- **Missing graphics the first time.** The first time you visit a track, and the first time after an
+  update, parts of it can be missing for a few minutes (a road made of grass, things floating in the
+  air) while your Mac prepares its graphics. Keep driving or pause for a few minutes. Cars can show up
+  a moment late, or black, the first time too. After that they're ready straight away.
+- **The first start after an update** that changes the emulator sits on the loading screen while
+  your Mac prepares every saved graphics program again, about 350 a minute on an M1 Max. The more
+  you've played, the longer it takes: around 20 minutes for a well-played game. It only happens once.
 - **The picture can shift by a pixel or two** while you drive.
-- **Colour glitches:** thin pink lines on edges and chrome, a purple flicker along the bonnet in the
-  bumper view, and green patches along the top of the sky on some tracks.
+- **Sparkles on thin, far-away detail** like fences and crowds, because nothing smooths the edges.
+  Raising the resolution to 150% fixes most of it, but on an M1 Max it was no longer smooth.
+- **Green patches** along the top of the sky on some tracks may still show up. 0.1.2 hasn't been
+  checked for them on every track yet.
 - **Your controller may fall asleep** in long menus and not always reconnect. Press any button now
   and then to keep it awake.
 
@@ -96,12 +103,15 @@ Each line is what we saw on one Mac, not a proven cause.
   off (Shader Mode *Async Recompiler*), the game ran through the dealer, garage and race starts without
   a crash, and through repeated scene loads in 15-minute unattended tests. RPCS3's older single-threaded
   shader compiler still crashed, and turning off Metal's fast math on its own froze the game.
+- **Fixed in 0.1.2: pink edges and the bonnet glare.** *Strict Rendering Mode* removes the pink
+  lines on edges and chrome. Doing the game's half-precision graphics maths at full precision removes
+  the white glare and flicker on the bonnet. Both had seemed to crash the game before, but that was the
+  shader interpreter: with it off, both ran through 18- and 40-minute unattended tests without a GPU
+  hang. The cost is a longer first start and missing graphics the first time on each track, while
+  every graphics program is prepared again.
 - **Before we found the cause, the loading-screen crash** happened with the race-freeze fix (GT6 patch
   06) on and off, with the DualShock 4 and SDL controller handlers, with the disc image read directly
   and mounted, and on two different builds of the same RPCS3 version.
-- **Strict Rendering Mode** removed the pink lines and the bonnet flicker, but the graphics driver kept
-  stopping within minutes.
-- **Half-precision graphics off** removed the bonnet flicker, but the graphics driver stopped more often.
 - **KosmicKrisp**, the second Mac graphics driver that comes with RPCS3, also stopped, while preparing
   graphics before the game started.
 - **AlexHaust's *Disable MLAA* patch** crashed the game at the car dealer and garage on a Mac.

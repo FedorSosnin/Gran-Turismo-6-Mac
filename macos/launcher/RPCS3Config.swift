@@ -6,9 +6,10 @@ enum RPCS3Config {
     static let marker = "# Written by GT6 for Mac. Change it in RPCS3 and the launcher leaves it alone."
 
     /// The settings that worked best on Apple Silicon (the Gran Turismo 6 PC launcher's
-    /// Force CPU Blit profile, with Strict Rendering off). No shader interpreter: on a Mac it hangs
-    /// the GPU within minutes (Metal "GPU Hang Error", then VK_ERROR_DEVICE_LOST or the
-    /// _gcm_intr_thread crash on loading screens).
+    /// Force CPU Blit profile, plus Strict Rendering, which removes the pink edges and chrome).
+    /// No shader interpreter: on a Mac it hangs the GPU within minutes (Metal "GPU Hang Error",
+    /// then VK_ERROR_DEVICE_LOST or the _gcm_intr_thread crash on loading screens). It was also
+    /// why Strict Rendering seemed to crash before 0.1.1.
     static let gameConfig = """
     \(marker)
     Core:
@@ -33,7 +34,7 @@ enum RPCS3Config {
       Accurate ZCULL stats: false
       Handle RSX Memory Tiling: true
       Multithreaded RSX: false
-      Strict Rendering Mode: false
+      Strict Rendering Mode: true
       Resolution Scale: 100
     Miscellaneous:
       Show shader compilation hint: false

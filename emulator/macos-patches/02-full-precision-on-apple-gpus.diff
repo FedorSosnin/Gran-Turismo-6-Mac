@@ -1,0 +1,20 @@
+diff --git a/rpcs3/Emu/RSX/VK/vkutils/device.cpp b/rpcs3/Emu/RSX/VK/vkutils/device.cpp
+index 84bf8f173..ea20a3a4c 100644
+--- a/rpcs3/Emu/RSX/VK/vkutils/device.cpp
++++ b/rpcs3/Emu/RSX/VK/vkutils/device.cpp
+@@ -106,6 +106,15 @@ namespace vk
+ 
+ 		shader_types_support.allow_float64 = !!features2.features.shaderFloat64;
+ 		shader_types_support.allow_float16 = !!shader_support_info.shaderFloat16;
++#ifdef __APPLE__
++		// GT6 for Mac: do half-precision maths at full precision on Apple GPUs. With native half
++		// precision, GT6's bloom overflows on an M1 Max (a white glare over the bonnet).
++		// RPCS3_NATIVE_FP16=1 turns native half precision back on, for testing.
++		if (const char* env = std::getenv("RPCS3_NATIVE_FP16"); !env || env[0] != '1')
++		{
++			shader_types_support.allow_float16 = false;
++		}
++#endif
+ 		shader_types_support.allow_int8    = !!shader_support_info.shaderInt8;
+ 
+ 		custom_border_color_support.supported = !!custom_border_color_info.customBorderColors && !!custom_border_color_info.customBorderColorWithoutFormat;
